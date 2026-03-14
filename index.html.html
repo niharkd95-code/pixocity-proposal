@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXOCITY — Performance Marketing Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ed;
+    --cream: #ede9e2;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --rust: #c45c2e;
+    --ink: #1a1714;
+    --muted: #6b6560;
+    --border: rgba(201, 168, 76, 0.25);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(196,92,46,0.09) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .wordmark {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .doc-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .cover-center {
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .gold-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 40px;
+  }
+
+  .cover-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .cover-title .accent {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .cover-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 36px);
+    font-weight: 400;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 16px;
+  }
+
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    animation: fadeUp 0.8s 0.4s ease both;
+    border-top: 1px solid var(--border);
+    padding-top: 30px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 60px;
+  }
+
+  .meta-item label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .meta-item span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .cover-badge {
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    padding: 10px 20px;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .page {
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  /* ── SECTION BLOCKS ── */
+  .section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 60px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    padding-top: 8px;
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .section-body {
+    padding-left: 54px;
+  }
+
+  .lead {
+    font-size: 17px;
+    font-weight: 400;
+    color: #3a3530;
+    line-height: 1.75;
+    margin-bottom: 30px;
+  }
+
+  .highlight {
+    color: var(--rust);
+    font-weight: 600;
+  }
+
+  /* ── SCOPE GRID ── */
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .scope-card {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 28px 28px 24px;
+    position: relative;
+  }
+
+  .scope-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+
+  .scope-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .scope-card ul li {
+    font-size: 13.5px;
+    color: #4a4540;
+    padding: 4px 0 4px 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .scope-card ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 11px;
+  }
+
+  /* ── ROADMAP ── */
+  .roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0;
+    background: var(--white);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .phase-label {
+    background: var(--ink);
+    color: var(--white);
+    padding: 30px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .phase-label .phase-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .phase-label .phase-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .phase-label .phase-days {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .phase-content {
+    padding: 28px 32px;
+  }
+
+  .phase-goal {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--rust);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .activity {
+    border-left: 2px solid var(--gold);
+    padding-left: 12px;
+  }
+
+  .activity h4 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .activity ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .activity ul li {
+    font-size: 12.5px;
+    color: #5a5550;
+    padding: 2px 0;
+    line-height: 1.45;
+  }
+
+  /* ── DELIVERABLES ── */
+  .deliverables-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .deliverable-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--white);
+    padding: 18px 20px;
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .d-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+
+  .d-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+    padding-top: 4px;
+  }
+
+  /* ── PRICING ── */
+  .pricing-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .price-card {
+    background: var(--ink);
+    color: var(--white);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-card::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 65%);
+  }
+
+  .price-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .price-amount {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .price-currency {
+    font-size: 26px;
+    vertical-align: top;
+    margin-top: 8px;
+    display: inline-block;
+    color: var(--gold);
+  }
+
+  .price-period {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .price-note {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.6;
+  }
+
+  .includes-list {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.07);
+    padding: 32px;
+  }
+
+  .includes-list h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+
+  .includes-list ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .includes-list ul li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #3a3530;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .includes-list ul li:last-child { border-bottom: none; }
+
+  .check {
+    width: 20px;
+    height: 20px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* ── TIMELINE + COMMS ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .info-block {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.07);
+    padding: 32px;
+  }
+
+  .info-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  .timeline-duration {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .timeline-unit {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .timeline-reasons {
+    list-style: none;
+    padding: 0;
+  }
+
+  .timeline-reasons li {
+    font-size: 13.5px;
+    color: #4a4540;
+    padding: 6px 0 6px 18px;
+    position: relative;
+  }
+
+  .timeline-reasons li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    font-size: 7px;
+    color: var(--gold);
+    top: 9px;
+  }
+
+  .comms-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .comms-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--cream);
+    border-left: 3px solid var(--rust);
+  }
+
+  .comms-item .freq {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--rust);
+    text-transform: uppercase;
+    white-space: nowrap;
+    min-width: 60px;
+  }
+
+  .comms-item .what {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ── FOOTER ── */
+  .footer-band {
+    background: var(--ink);
+    color: var(--white);
+    padding: 48px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .footer-prepared {
+    text-align: right;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-prepared strong {
+    display: block;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media print {
+    .cover { page-break-after: always; }
+    .section { break-inside: avoid; }
+  }
+
+  @media (max-width: 700px) {
+    .cover { padding: 36px 28px; }
+    .section { padding: 48px 24px; }
+    .section-body { padding-left: 0; }
+    .scope-grid, .activities-grid, .deliverables-list,
+    .pricing-block, .two-col, .phase { grid-template-columns: 1fr; }
+    .phase { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ COVER ═══════════ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="wordmark">PIXOCITY</div>
+    <div class="doc-label">
+      Performance Marketing Proposal<br>
+      Prepared by Nihar Deshmukh<br>
+      March 2026
+    </div>
+  </div>
+
+  <div class="cover-center">
+    <div class="gold-rule"></div>
+    <p class="cover-eyebrow">Performance Marketing &amp; Creative Strategy</p>
+    <h1 class="cover-title">
+      Performance Marketing<br>
+      <span class="accent">Proposal</span>
+    </h1>
+    <p class="cover-subtitle">A 90-Day Lead Generation System for PIXOCITY</p>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-meta">
+      <div class="meta-item">
+        <label>Prepared for</label>
+        <span>PIXOCITY</span>
+      </div>
+      <div class="meta-item">
+        <label>Prepared by</label>
+        <span>Nihar Deshmukh</span>
+      </div>
+      <div class="meta-item">
+        <label>Primary Platforms</label>
+        <span>Meta Ads + Relevant Channels</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CONTENT ═══════════ -->
+<div class="page">
+
+  <!-- 1. OBJECTIVE -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01 —</span>
+      <h2 class="section-title">Objective</h2>
+    </div>
+    <div class="section-body">
+      <p class="lead">
+        The primary objective of this engagement is to <span class="highlight">generate qualified leads for PIXOCITY through performance marketing channels</span>, primarily <strong>Meta Ads</strong>, supported by strong creative strategy, funnel optimization, and campaign scaling.
+      </p>
+      <p class="lead" style="margin-bottom:0;">
+        The focus will be on building a <span class="highlight">sustainable lead generation system</span> that consistently produces leads while optimizing cost per lead (CPL) over time.
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. SCOPE OF WORK -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02 —</span>
+      <h2 class="section-title">Scope of Work</h2>
+    </div>
+    <div class="section-body">
+      <div class="scope-grid">
+        <div class="scope-card">
+          <h3>Performance Marketing Management</h3>
+          <ul>
+            <li>Meta Ads account setup / optimization</li>
+            <li>Campaign structure creation</li>
+            <li>Audience research and targeting</li>
+            <li>Budget allocation and management</li>
+            <li>A/B testing of campaigns</li>
+          </ul>
+        </div>
+        <div class="scope-card">
+          <h3>Creative Strategy</h3>
+          <ul>
+            <li>Ad creative direction</li>
+            <li>Messaging strategy</li>
+            <li>Hook and angle testing</li>
+            <li>Performance-driven creative iteration</li>
+            <li>Ad copywriting guidance</li>
+          </ul>
+        </div>
+        <div class="scope-card">
+          <h3>Funnel Optimization</h3>
+          <ul>
+            <li>Lead funnel analysis</li>
+            <li>Lead form / capture optimization</li>
+          </ul>
+        </div>
+        <div class="scope-card">
+          <h3>Analytics &amp; Reporting</h3>
+          <ul>
+            <li>Weekly performance tracking</li>
+            <li>CPL optimization</li>
+            <li>Lead quality analysis</li>
+            <li>Monthly performance report</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ROADMAP -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03 —</span>
+      <h2 class="section-title">90-Day Execution Roadmap</h2>
+    </div>
+    <div class="section-body">
+      <div class="roadmap">
+
+        <!-- Phase 1 -->
+        <div class="phase">
+          <div class="phase-label">
+            <div>
+              <div class="phase-num">Phase 01</div>
+              <div class="phase-name">Foundation &amp; Lead Generation Setup</div>
+            </div>
+            <div class="phase-days">Day 1 — Day 30</div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-goal">↳ Goal: Start generating leads while building the testing framework</div>
+            <div class="activities-grid">
+              <div class="activity">
+                <h4>Audience Research</h4>
+                <ul>
+                  <li>High intent audiences</li>
+                  <li>Competitor ad analysis</li>
+                  <li>Interest-based targeting</li>
+                  <li>Lookalike opportunities</li>
+                </ul>
+              </div>
+              <div class="activity">
+                <h4>Creative Strategy</h4>
+                <ul>
+                  <li>Define 3–5 creative angles</li>
+                  <li>Develop ad hooks</li>
+                  <li>Problem awareness</li>
+                  <li>Social proof &amp; offer-driven</li>
+                </ul>
+              </div>
+              <div class="activity">
+                <h4>Campaign Launch</h4>
+                <ul>
+                  <li>2–3 audiences tested</li>
+                  <li>4–6 creatives tested</li>
+                  <li>2–3 ad formats tested</li>
+                  <li>Identify winning combos</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="phase">
+          <div class="phase-label" style="background:#1f1a16;">
+            <div>
+              <div class="phase-num">Phase 02</div>
+              <div class="phase-name">Optimization &amp; Performance Improvement</div>
+            </div>
+            <div class="phase-days">Day 31 — Day 60</div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-goal">↳ Goal: Reduce CPL and improve lead quality</div>
+            <div class="activities-grid">
+              <div class="activity">
+                <h4>Data Analysis</h4>
+                <ul>
+                  <li>Best-performing audiences</li>
+                  <li>Top-performing creatives</li>
+                  <li>Remove underperformers</li>
+                </ul>
+              </div>
+              <div class="activity">
+                <h4>Creative Iteration</h4>
+                <ul>
+                  <li>Double down on winners</li>
+                  <li>Launch new variations</li>
+                  <li>UGC / testimonial ads</li>
+                </ul>
+              </div>
+              <div class="activity">
+                <h4>Funnel Optimization</h4>
+                <ul>
+                  <li>Improve lead form CVR</li>
+                  <li>Improve landing page copy</li>
+                  <li>Reduce drop-offs</li>
+                </ul>
+              </div>
+              <div class="activity">
+                <h4>Campaign Structure</h4>
+                <ul>
+                  <li>Prospecting campaigns</li>
+                  <li>Retargeting campaigns</li>
+                  <li>High intent audiences</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="phase">
+          <div class="phase-label" style="background:#2d1e10;">
+            <div>
+              <div class="phase-num">Phase 03</div>
+              <div class="phase-name">Scaling &amp; Expansion</div>
+            </div>
+            <div class="phase-days">Day 61 — Day 90</div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-goal">↳ Goal: Scale lead generation profitably</div>
+            <div class="activities-grid">
+              <div class="activity">
+                <h4>Budget Scaling</h4>
+                <ul>
+                  <li>Increase spend on winners</li>
+                  <li>Gradual budget scaling</li>
+                </ul>
+              </div>
+              <div class="activity">
+                <h4>Creative Scaling</h4>
+                <ul>
+                  <li>New creative batches</li>
+                  <li>Expand high-performing concepts</li>
+                </ul>
+              </div>
+              <div class="activity">
+                <h4>Retargeting</h4>
+                <ul>
+                  <li>Profile visitors</li>
+                  <li>Engaged users</li>
+                  <li>Partial leads</li>
+                </ul>
+              </div>
+              <div class="activity">
+                <h4>Platform Expansion</h4>
+                <ul>
+                  <li>Google Lead campaigns</li>
+                  <li>Additional channels as relevant</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. DELIVERABLES -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04 —</span>
+      <h2 class="section-title">Deliverables</h2>
+    </div>
+    <div class="section-body">
+      <div class="deliverables-list">
+        <div class="deliverable-item">
+          <div class="d-icon">📣</div>
+          <div class="d-text">Ads campaign setup &amp; management</div>
+        </div>
+        <div class="deliverable-item">
+          <div class="d-icon">🎨</div>
+          <div class="d-text">Creative strategy and ad direction</div>
+        </div>
+        <div class="deliverable-item">
+          <div class="d-icon">⚙️</div>
+          <div class="d-text">Campaign optimization</div>
+        </div>
+        <div class="deliverable-item">
+          <div class="d-icon">🔧</div>
+          <div class="d-text">Funnel improvement suggestions</div>
+        </div>
+        <div class="deliverable-item">
+          <div class="d-icon">📊</div>
+          <div class="d-text">Weekly performance insights</div>
+        </div>
+        <div class="deliverable-item">
+          <div class="d-icon">📄</div>
+          <div class="d-text">Monthly performance report</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. PRICING -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05 —</span>
+      <h2 class="section-title">Pricing</h2>
+    </div>
+    <div class="section-body">
+      <div class="pricing-block">
+        <div class="price-card">
+          <div class="price-eyebrow">Service Fee</div>
+          <div class="price-amount">
+            ₹24,000
+          </div>
+          <div class="price-period">per month</div>
+          <div class="price-note">
+            Ad spend is <strong style="color:var(--white)">not included</strong> and will be paid directly to advertising platforms by the client.
+          </div>
+        </div>
+        <div class="includes-list">
+          <h3>What's Included</h3>
+          <ul>
+            <li><span class="check">✓</span> Performance marketing management</li>
+            <li><span class="check">✓</span> Creative strategy &amp; ad direction</li>
+            <li><span class="check">✓</span> Funnel optimization guidance</li>
+            <li><span class="check">✓</span> Weekly reporting &amp; analytics</li>
+            <li><span class="check">✓</span> Monthly performance report</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 & 7. TIMELINE + COMMS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06–07 —</span>
+      <h2 class="section-title">Timeline &amp; Communication</h2>
+    </div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="info-block">
+          <h3>Engagement Timeline</h3>
+          <div class="timeline-duration">90</div>
+          <div class="timeline-unit">Days / 3 Months</div>
+          <p style="font-size:13.5px; color:#5a5550; margin-bottom:16px;">This initial engagement period allows sufficient time for:</p>
+          <ul class="timeline-reasons">
+            <li>Campaign testing and data gathering</li>
+            <li>Creative and audience optimization</li>
+            <li>Profitable scaling of what works</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Reporting &amp; Updates</h3>
+          <div class="comms-items">
+            <div class="comms-item">
+              <span class="freq">Weekly</span>
+              <span class="what">Performance updates &amp; key metrics</span>
+            </div>
+            <div class="comms-item">
+              <span class="freq">Monthly</span>
+              <span class="what">Comprehensive performance report</span>
+            </div>
+            <div class="comms-item">
+              <span class="freq">As needed</span>
+              <span class="what">Strategy discussions &amp; consultations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .page -->
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<div class="footer-band">
+  <div>
+    <div class="footer-brand">PIXOCITY</div>
+    <div style="font-size:12px; color:var(--muted); margin-top:6px;">Performance Marketing Proposal</div>
+  </div>
+  <div class="footer-prepared">
+    <strong>Nihar Deshmukh</strong>
+    Performance Marketing &amp; Creative Strategy
+  </div>
+</div>
+
+</body>
+</html>
